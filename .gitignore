@@ -1,1 +1,18 @@
+# macOS files
 .DS_Store
+
+# Gradle files
+./gradle
+build/
+
+# Android Studio files
+.idea/
+*.iml
+
+# Local configuration
+local.properties
+
+# Generated files
+captures/
+.externalNativeBuild/
+.cxx/
