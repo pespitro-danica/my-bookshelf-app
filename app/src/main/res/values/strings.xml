@@ -1,6 +1,12 @@
 <resources>
-    <string name="app_name">RecylerView</string>
+    <string name="app_name">My Bookshelf"</string>
     <string name="author_format">Author: %1$s</string>
     <string name="genre_format">Genre: %1$s</string>
     <string name="status_format">Reading Status: %1$s</string>
+
+    <string-array name="reading_status_array">
+        <item>To Be Read</item>
+        <item>Currently</item>
+        <item>Read</item>
+    </string-array>
 </resources>
