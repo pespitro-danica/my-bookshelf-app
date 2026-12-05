@@ -9,14 +9,16 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.content.Intent;
+import java.util.ArrayList;
 
 public class MyListAdapter extends RecyclerView.Adapter<MyListAdapter.ViewHolder>{
-    private MyBookData[] listdata;
+    private ArrayList<MyBookData> listdata;
 
     // RecyclerView recyclerView;
-    public MyListAdapter(MyBookData[] listdata) {
+    public MyListAdapter(ArrayList<MyBookData> listdata) {
         this.listdata = listdata;
     }
+
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         LayoutInflater layoutInflater = LayoutInflater.from(parent.getContext());
@@ -27,7 +29,7 @@ public class MyListAdapter extends RecyclerView.Adapter<MyListAdapter.ViewHolder
 
     @Override
     public void onBindViewHolder(ViewHolder holder, int position) {
-        final MyBookData myBookData = listdata[position];
+        final MyBookData myBookData = listdata.get(position);
         holder.titleTextView.setText(myBookData.getTitle());
         holder.authorTextView.setText(myBookData.getAuthor());
         holder.detailsTextView.setText(myBookData.getGenre() + " • " + myBookData.getStatus());
@@ -52,7 +54,7 @@ public class MyListAdapter extends RecyclerView.Adapter<MyListAdapter.ViewHolder
 
     @Override
     public int getItemCount() {
-        return listdata.length;
+        return listdata.size();
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {

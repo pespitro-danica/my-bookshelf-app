@@ -1,5 +1,6 @@
 package com.example.recylerview;
 
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.RadioButton;
@@ -12,6 +13,12 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import android.content.SharedPreferences;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+
+import java.sql.Array;
+import java.util.ArrayList;
+import java.lang.reflect.Type;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -44,24 +51,29 @@ public class AddBookActivity extends AppCompatActivity {
 
         saveBookButton.setOnClickListener(v -> {
             String title = bookTitleEditText.getText().toString();
-            String author = bookTitleEditText.getText().toString();
-            String genre = bookTitleEditText.getText().toString();
-            String dateStarted = bookTitleEditText.getText().toString();
-            String dateFinished = bookTitleEditText.getText().toString();
+            String author = authorEditText.getText().toString();
+            String genre = genreEditText.getText().toString();
+            String dateStarted = dateStartedEditText.getText().toString();
+            String dateFinished = dateFinishedEditText.getText().toString();
 
             int selectedId = statusRadioGroup.getCheckedRadioButtonId();
             if (selectedId == -1) {
                 Toast.makeText(AddBookActivity.this, "Please select a reading status", Toast.LENGTH_SHORT).show();
             }
+
             RadioButton selectedRadioButton = findViewById(selectedId);
             String status = selectedRadioButton.getText().toString();
 
-            saveBookData("title", title);
-            saveBookData("author", author);
-            saveBookData("genre", genre);
-            saveBookData("dateStarted", dateStarted);
-            saveBookData("dateFinished", dateFinished);
-            saveBookData("status", status);
+            ArrayList<MyBookData> bookList = loadData();
+
+            bookList.add(new MyBookData(
+                    title,
+                    author,
+                    genre,
+                    status
+            ));
+
+            saveData(bookList);
 
             Toast.makeText(
                     AddBookActivity.this,
@@ -79,13 +91,49 @@ public class AddBookActivity extends AppCompatActivity {
 //        });
     }
 
-    private void saveBookData(String key, String value) {
+    private ArrayList<MyBookData> loadData() {
         SharedPreferences sharedPreferences =
-            getSharedPreferences("book_preferences", MODE_PRIVATE);
+                getSharedPreferences("shared preferences", MODE_PRIVATE);
+
         SharedPreferences.Editor editor = sharedPreferences.edit();
 
-        editor.putString(key, value);
+        Gson gson = new Gson();
 
-        editor.commit();
+        String json = sharedPreferences.getString("books", null);
+
+        Type type = new TypeToken<ArrayList<MyBookData>>() {}.getType();
+
+        ArrayList<MyBookData> bookList = gson.fromJson(json, type);
+
+        if (bookList == null) {
+            bookList = new ArrayList<>();
+        }
+
+        return bookList;
     }
+
+    private void saveData(ArrayList<MyBookData> bookList) {
+        SharedPreferences sharedPreferences =
+                getSharedPreferences("shared preferences", MODE_PRIVATE);
+
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+
+        Gson gson = new Gson();
+
+        String json = gson.toJson(bookList);
+
+        editor.putString("books", json);
+
+        editor.apply();
+    }
+
+//    private void saveBookData(String key, String value) {
+//        SharedPreferences sharedPreferences =
+//            getSharedPreferences("book_preferences", MODE_PRIVATE);
+//        SharedPreferences.Editor editor = sharedPreferences.edit();
+//
+//        editor.putString(key, value);
+//
+//        editor.commit();
+//    }
 }
